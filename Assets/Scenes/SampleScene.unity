@@ -3154,7 +3154,7 @@ MonoBehaviour:
   - {fileID: 1298787954}
   alienSpawner: {fileID: 0}
   factory: {fileID: 76742210}
-  scoreText: {fileID: 0}
+  scoreText: {fileID: 1310380278}
 --- !u!4 &1845881987
 Transform:
   m_ObjectHideFlags: 0

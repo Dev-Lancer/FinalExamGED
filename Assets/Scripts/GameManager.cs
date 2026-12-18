@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
@@ -17,7 +18,7 @@ public class GameManager : MonoBehaviour
     public AlienFactory factory;
     private int alienCount;
     private bool isDirty = false;
-    public Text scoreText;
+    public TextMeshProUGUI scoreText;
 
     private void Awake()
     {
