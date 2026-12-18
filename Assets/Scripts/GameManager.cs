@@ -1,9 +1,12 @@
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+    [SerializeField] private Player playerHealth;
+    [SerializeField] private GameObject gameOverPanel;
 
     private int score = 0;
     private bool gameStart = false;
@@ -14,6 +17,7 @@ public class GameManager : MonoBehaviour
     public AlienFactory factory;
     private int alienCount;
     private bool isDirty = false;
+    public Text scoreText;
 
     private void Awake()
     {
@@ -72,6 +76,7 @@ public class GameManager : MonoBehaviour
         if (isDirty)
         {
             alienCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
+            scoreText.text = "Score: " + score.ToString();
             isDirty = false;
             SpawnEnemy();
         }

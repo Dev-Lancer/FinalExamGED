@@ -24,6 +24,7 @@ public class NormalAlien : EnemyBase
         if (collision.gameObject.tag == "Bullet")
         {
             gameManager.setDirtyFlagTrue();
+            gameManager.AddScore(1);
             Debug.Log("Alien is ded");
             Destroy(gameObject);
 

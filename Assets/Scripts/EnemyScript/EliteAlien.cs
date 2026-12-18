@@ -23,6 +23,7 @@ public class EliteAlien : EnemyBase
         if (collision.gameObject.tag == "Bullet")
         {
             gameManager.setDirtyFlagTrue();
+            gameManager.AddScore(2);
             Debug.Log("Alien is ded");
             Destroy(gameObject);
 

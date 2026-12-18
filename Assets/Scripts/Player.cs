@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,11 @@ public class Player : MonoBehaviour
     public float deceleration = 10f;
     private float hori = 0.0f;
 
+
+    [SerializeField] private int maxHealth = 100;
+    private int currentHealth;
+    public event Action<int, int> OnHealthChanged; 
+    public event Action OnPlayerDied;
     public GameManager manager;
     public GameObject respawnPoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,6 +25,8 @@ public class Player : MonoBehaviour
         manager.StartGame();
         respawnPoint = GameObject.FindGameObjectWithTag("RespawnPoint");
         rb = GetComponent<Rigidbody2D>();
+        currentHealth = maxHealth;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     // Update is called once per frame
@@ -73,6 +81,21 @@ public class Player : MonoBehaviour
     {
         Debug.Log("Player Died!!!");
         this.transform.position = respawnPoint.transform.position;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (currentHealth <= 0) return;
+
+        currentHealth = Mathf.Max(currentHealth - damage, 0);
+
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
+        if (currentHealth == 0)
+        {
+            OnPlayerDied?.Invoke();
+        }
     }
 
 }
