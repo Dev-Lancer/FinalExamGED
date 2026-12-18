@@ -10,7 +10,7 @@ public class EliteAlien : EnemyBase
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
     }
 
     // Update is called once per frame
@@ -22,7 +22,10 @@ public class EliteAlien : EnemyBase
     {
         if (collision.gameObject.tag == "Bullet")
         {
+            gameManager.setDirtyFlagTrue();
+            Debug.Log("Alien is ded");
             Destroy(gameObject);
+
         }
     }
 }

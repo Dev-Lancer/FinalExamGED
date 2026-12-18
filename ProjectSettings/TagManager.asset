@@ -7,6 +7,8 @@ TagManager:
   - RespawnPoint
   - AlienBullet
   - Bullet
+  - Enemy
+  - GameManager
   layers:
   - Default
   - TransparentFX

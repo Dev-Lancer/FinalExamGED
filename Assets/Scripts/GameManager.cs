@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public AlienSpawn alienSpawner;
     public AlienFactory factory;
     private int alienCount;
+    private bool isDirty = false;
 
     private void Awake()
     {
@@ -28,12 +29,23 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         alienCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
+        SpawnEnemy();
+    }
+
+    public void respawnEnemy()
+    {
+        
+        SpawnEnemy();
+    }
+
+  public void SpawnEnemy()
+    {
         if (alienCount <= 0)
         {
             int num = Random.Range(0, 2);
-            if(num == 0)
+            if (num == 0)
             {
-                for (int i = 0; i < SpawnPointsFormationA.Length; i++) 
+                for (int i = 0; i < SpawnPointsFormationA.Length; i++)
                 {
                     if (i % 3 == 0)
                         factory.SpawnAlien(AlienFactory.AlienType.Elite, SpawnPointsFormationA[i]);
@@ -44,7 +56,7 @@ public class GameManager : MonoBehaviour
 
             else
             {
-                for (int i = 0; i < SpawnPointsFormationA.Length; i++)
+                for (int i = 0; i < SpawnPointsFormationB.Length; i++)
                 {
                     if (i % 3 == 0)
                         factory.SpawnAlien(AlienFactory.AlienType.Elite, SpawnPointsFormationB[i]);
@@ -55,35 +67,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void respawnEnemy()
+    private void Update()
     {
-        int num = Random.Range(0, 2);
-        if (num == 0)
+        if (isDirty)
         {
-            for (int i = 0; i < SpawnPointsFormationA.Length; i++)
-            {
-                if (i % 3 == 0)
-                    factory.SpawnAlien(AlienFactory.AlienType.Elite, SpawnPointsFormationA[i]);
-                else
-                    factory.SpawnAlien(AlienFactory.AlienType.Normal, SpawnPointsFormationA[i]);
-            }
-        }
-
-        else
-        {
-            for (int i = 0; i < SpawnPointsFormationA.Length; i++)
-            {
-                if (i % 3 == 0)
-                    factory.SpawnAlien(AlienFactory.AlienType.Elite, SpawnPointsFormationB[i]);
-                else
-                    factory.SpawnAlien(AlienFactory.AlienType.Normal, SpawnPointsFormationB[i]);
-            }
+            alienCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
+            isDirty = false;
+            SpawnEnemy();
         }
     }
 
-    private void Update()
+    public void setDirtyFlagTrue()
     {
-        
+        isDirty = true;
     }
 
     public void AddScore(int amount)
